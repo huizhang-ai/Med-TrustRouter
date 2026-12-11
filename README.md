@@ -1,6 +1,6 @@
 # Med-TrustRouter
 
-Official implementation and benchmark for **Learning When to Trust Medical Knowledge: Regression-Safe Routing for Clinical Reasoning** by Hui Zhang, Yujia Zeng, and Yuhao Xin (AAAI-27). [Paper and technical appendix](https://arxiv.org/abs/2610.19663).
+Official implementation and benchmark for **Learning When to Trust Medical Knowledge: Regression-Safe Routing for Clinical Reasoning** by Hui Zhang, Yujia Zeng, and Yuhao Xin (AAAI-27). [Paper and technical appendix](https://arxiv.org/abs/2610.19663) ? [Hugging Face Dataset](https://huggingface.co/datasets/huihui1234/Med-TrustRouter-Benchmark).
 
 Med-TrustRouter selects a candidate answer for each medical question. It estimates action correctness from runtime signals, including model agreement and the evidence judge's assessment. The router weighs predicted gains against uncertainty and can retain the direct answer or select an evidence-grounded candidate. The benchmark covers misleading retrieved evidence, misleading reasoning chains, and clean evaluation settings.
 
@@ -27,6 +27,8 @@ export PYTHONPATH=code
 In PowerShell, activate with `.\.venv\Scripts\Activate.ps1` and set `$env:PYTHONPATH = "code"`.
 
 ## Benchmark and evaluation
+
+Browse or download the four synthetic benchmark sets, clean source references, and split manifests on [Hugging Face](https://huggingface.co/datasets/huihui1234/Med-TrustRouter-Benchmark).
 
 Validate the manifests and prepare the evaluation inputs from the upstream datasets. `--download` uses the source dataset IDs in `data/splits/sources.json`. The prepared inputs and matching clean controls are written under `runs/items/`.
 
