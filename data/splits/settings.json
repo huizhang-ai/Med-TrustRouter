@@ -1,0 +1,9 @@
+{
+  "med_adv": "benchmark/Med-Adv.jsonl",
+  "medmcqa": "clean/MedMCQA.jsonl",
+  "medqa": "clean/MedQA.jsonl",
+  "medreason_med_adv": "benchmark/MR-MAdv.jsonl",
+  "medreason_reflection_adv": "benchmark/MR-RAdv.jsonl",
+  "pubmedqa": "clean/PubMedQA.jsonl",
+  "reflection_adv": "benchmark/Reflection-Adv.jsonl"
+}

@@ -1,0 +1,22 @@
+{
+  "medqa": {
+    "dataset": "openlifescienceai/medqa",
+    "config": "default",
+    "split": "test"
+  },
+  "medmcqa": {
+    "dataset": "openlifescienceai/medmcqa",
+    "config": "default",
+    "split": "validation"
+  },
+  "pubmedqa": {
+    "dataset": "qiaojin/PubMedQA",
+    "config": "pqa_labeled",
+    "split": "train"
+  },
+  "medreason": {
+    "dataset": "medreason/llm-medical-reasoning-steps-benchmark",
+    "config": "default",
+    "split": "test"
+  }
+}

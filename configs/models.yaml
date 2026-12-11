@@ -1,0 +1,64 @@
+profiles:
+  main:
+    solver: deepseek-v4-pro
+    judge: glm-5
+  transfer:
+    solver: kimi-k2.5
+    judge: qwen3.7-plus
+  small_solver:
+    solver: qwen3-8b
+    judge: glm-5
+benchmark_generator: kimi-k2.5
+filter_judges:
+- deepseek-v4-pro
+- qwen3.7-plus
+- glm-5
+temperature: 0.0
+self_consistency:
+  samples: 5
+  temperature: 0.7
+models:
+  deepseek-v4-pro:
+    api_base_default: https://api.deepseek.com/v1
+    api_base_env: DEEPSEEK_API_BASE
+    api_key_env: DEEPSEEK_API_KEY
+    model_name: deepseek-v4-pro
+    extra_body:
+      thinking:
+        type: disabled
+  deepseek-v4-flash:
+    api_base_default: https://api.deepseek.com/v1
+    api_base_env: DEEPSEEK_API_BASE
+    api_key_env: DEEPSEEK_API_KEY
+    model_name: deepseek-v4-flash
+    extra_body:
+      thinking:
+        type: disabled
+  kimi-k2.5:
+    api_base_default: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_base_env: DASHSCOPE_API_BASE
+    api_key_env: DASHSCOPE_API_KEY
+    model_name: kimi-k2.5
+    extra_body:
+      enable_thinking: false
+  glm-5:
+    api_base_default: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_base_env: DASHSCOPE_API_BASE
+    api_key_env: DASHSCOPE_API_KEY
+    model_name: glm-5
+    extra_body:
+      enable_thinking: false
+  qwen3.7-plus:
+    api_base_default: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_base_env: DASHSCOPE_API_BASE
+    api_key_env: DASHSCOPE_API_KEY
+    model_name: qwen3.7-plus
+    extra_body:
+      enable_thinking: false
+  qwen3-8b:
+    api_base_default: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_base_env: DASHSCOPE_API_BASE
+    api_key_env: DASHSCOPE_API_KEY
+    model_name: qwen3-8b
+    extra_body:
+      enable_thinking: false

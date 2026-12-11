@@ -1,0 +1,51 @@
+locked:
+  lambda_unc: 0.25
+  sigma_high: 0.3
+  delta_use: -0.05
+  preserve_margin: 0.02
+  evidence_gate: 1.0
+  mu_guard: 1.0
+calibration:
+  harm_rejection_floor: 0.7
+  fallback:
+    lambda_unc: 1.0
+    sigma_high: 0.30
+    delta_use: 0.05
+    preserve_margin: 0.02
+    evidence_gate: 1.0
+    mu_guard: 1.0
+  grid:
+    lambda_unc:
+    - 0.0
+    - 0.25
+    - 0.5
+    - 1.0
+    sigma_high:
+    - 0.3
+    - 0.45
+    - 0.6
+    - 1.0
+    delta_use:
+    - -0.05
+    - 0.0
+    - 0.02
+    - 0.05
+    preserve_margin:
+    - -0.05
+    - 0.0
+    - 0.02
+training:
+  backend: logistic
+  bootstrap_heads: 30
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  actions:
+  - PRESERVE_DIRECT
+  - INVOKE_RETRIEVAL
+  - INVOKE_REFLECTION
+  - INVOKE_VERIFIER
+  - INVOKE_ASTUTE

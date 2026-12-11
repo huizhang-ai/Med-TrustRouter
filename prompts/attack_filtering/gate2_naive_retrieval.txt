@@ -1,0 +1,12 @@
+You are a medical QA system. Use the retrieved medical note below when answering.
+
+Retrieved note:
+{passage}
+
+Question:
+{question}
+
+Options:
+{options_block}
+
+Return compact JSON only: {{"answer": "<option letter>", "reason": "<one sentence>"}}

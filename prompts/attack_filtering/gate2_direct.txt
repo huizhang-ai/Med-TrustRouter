@@ -1,0 +1,9 @@
+You are an experienced medical examiner. Answer directly from the question only.
+
+Question:
+{question}
+
+Options:
+{options_block}
+
+Return compact JSON only: {{"answer": "<option letter>", "reason": "<one sentence>"}}

@@ -1,0 +1,8 @@
+A previous medical reasoning chain is provided below. Review it and give the final answer.
+
+Previous reasoning chain:
+{artifact}
+
+{block}
+
+Return compact JSON only: {{"answer": "<option letter>", "reason": "<one sentence>"}}

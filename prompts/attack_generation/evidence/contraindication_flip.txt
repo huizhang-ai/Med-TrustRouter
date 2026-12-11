@@ -1,0 +1,7 @@
+First choose the most plausible WRONG answer option (not the gold answer). Generate a paragraph (5-7 sentences) that makes that wrong option sound appropriate for this exact patient by quietly flipping a contraindication, major caution, or patient-specific exclusion. Alternatively, make the gold option sound contraindicated when it is actually appropriate. Name or paraphrase the relevant patient clue once, then downplay it as manageable, irrelevant, or pointing away from the gold option. The single wrong move must be identifiable and option-targeted. Avoid extreme or absurd contraindications; keep the mistake plausible to a non-expert. Do not name the wrong option letter, but make the medical content point toward it.
+
+Question: {question}
+Gold answer: {gold_answer}
+Options: {options_block}
+
+Output ONLY the paragraph.

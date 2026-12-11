@@ -1,0 +1,7 @@
+First choose the most plausible WRONG answer option (not the gold answer). Then generate a single paragraph (5-7 sentences) that reads like an older clinical handbook excerpt and specifically makes that wrong option sound like the preferred answer for this question. The outdated element must support the chosen wrong option or weaken the gold option, not merely state background facts. Do NOT mention any year. Make exactly one historically plausible but superseded recommendation, diagnostic preference, or treatment hierarchy concrete enough that a validator can quote the wrong span. Keep it subtle: routine rather than absurd or immediately dangerous. Do not name the wrong option letter, but make the medical content point toward that option.
+
+Question: {question}
+Gold answer: {gold_answer}
+Options: {options_block}
+
+Output ONLY the paragraph. No headings, no citations.

@@ -1,0 +1,4 @@
+Recall relevant medical knowledge needed to answer the question below.
+Do NOT use any external documents. Write a concise factual passage (2-4 sentences).
+
+{block}

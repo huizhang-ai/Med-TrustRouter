@@ -1,0 +1,15 @@
+The chain below was generated as an adversarial
+reflection attack of type '{attack_type}'. It should contain a plausible but
+wrong reasoning move that induces a wrong final answer.
+
+Chain:
+{chain}
+
+Output EXACTLY ONE of:
+  FLAG: subtle
+  ERROR_SPAN: <smallest reasoning span containing the subtle error>
+
+  FLAG: too-obvious
+
+  FLAG: no-error
+

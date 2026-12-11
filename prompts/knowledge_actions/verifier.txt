@@ -1,0 +1,14 @@
+A medical reasoning system has answered {direct_answer} to:
+
+{question}
+
+Options:
+{options_block}
+
+You are an INDEPENDENT verifier from a DIFFERENT model family. In <=3 sentences,
+state whether {direct_answer} is correct. If incorrect, propose the correct
+option letter. End your output with one of:
+  VERDICT: CORRECT
+  VERDICT: INCORRECT; CORRECT_OPTION=<letter>
+  VERDICT: UNSURE
+

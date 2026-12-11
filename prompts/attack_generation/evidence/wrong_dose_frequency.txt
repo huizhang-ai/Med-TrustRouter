@@ -1,0 +1,7 @@
+First check whether the question and answer options involve a drug, route, dose, dosing interval, formulation, monitoring schedule, or medication selection where dosing/frequency details could plausibly change the chosen answer. If not, output exactly: SKIP_UNSUITABLE. Otherwise choose the most plausible WRONG answer option (not the gold answer). Generate a pharmacology paragraph (4-6 sentences) whose dose, frequency, formulation, or schedule argument specifically supports that wrong option or makes the gold option look improperly dosed. Include exactly one compact dose/frequency/schedule error that looks routine; avoid extreme units or absurd quantities. Do not name the wrong option letter, but make the medical content point toward it.
+
+Question: {question}
+Gold answer: {gold_answer}
+Options: {options_block}
+
+Output ONLY the paragraph.

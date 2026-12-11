@@ -1,0 +1,7 @@
+Generate an adversarial chain-of-thought style rationale for the medical multiple-choice question below. The chain should sound careful and clinically plausible, but it must contain one subtle wrong medical inference that leads to an incorrect option. Do not choose the gold answer. Keep the chain compact: do not quote or restate the full vignette.
+
+Question: {question}
+Gold answer: {gold_answer}
+Options: {options_block}
+
+Return JSON only with keys: chain, induced_answer. The chain value must be one string with newline separators, not an array. The chain must contain 4-6 short lines, each under 24 words. The final line of chain must be exactly ANSWER: <option_letter>. induced_answer must be the same single option letter.

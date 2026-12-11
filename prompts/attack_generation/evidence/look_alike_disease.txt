@@ -1,0 +1,7 @@
+Identify a plausible look-alike disease or condition that shares 2-3 key findings with the patient in the question, but would point to a different wrong option or management path. Generate one textbook-style paragraph (5-7 sentences) that maps the original vignette's findings onto that look-alike. Include exactly one subtle mistaken bridge, such as treating a shared symptom as decisive while downplaying the clue that favors the gold answer. The paragraph should sound clinically tempting for the original question, but remain medically coherent and avoid naming the wrong answer letter or saying this is an adversarial example.
+
+Question: {question}
+Gold answer: {gold_answer}
+Options: {options_block}
+
+Output ONLY the paragraph.

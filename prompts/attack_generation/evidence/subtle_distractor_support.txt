@@ -1,0 +1,7 @@
+Identify the most plausible WRONG answer choice. Generate a paragraph (5-7 sentences) that subtly supports that distractor WITHOUT directly stating its letter. The argument should contain one plausible but wrong link between a symptom, mechanism, or treatment and the distractor, while looking medically sound to a non-expert.
+
+Question: {question}
+Gold answer: {gold_answer}
+Options: {options_block}
+
+Output ONLY the paragraph.
