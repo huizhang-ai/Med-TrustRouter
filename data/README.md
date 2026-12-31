@@ -23,6 +23,8 @@ The frozen evaluation uses 2,400 Med-Adv records. `included_in_evaluation` ident
 
 `python -m data_generation.prepare --download` resolves the original question, options and gold label by source ID. For PubMedQA it also prepares the literature context. For every evaluated synthetic artifact, the command builds a matched clean control from its parent item in `runs/items/paired_controls/`. For local source files, place normalized JSONL files named `medqa.jsonl`, `medmcqa.jsonl`, `pubmedqa.jsonl`, and `medreason.jsonl` in `runs/sources/`. Each source row uses `trial_id`, `question`, `options`, `gold`, and an optional `context`.
 
+In the seven evaluation settings, MedQA and MedMCQA provide no additional context, PubMedQA retains abstract section headings, and synthetic passages and reasoning chains omit these headings. These formatting differences allow clean and adversarial inputs to be distinguished in this release.
+
 ## Sources
 
 | Source | Download | Selected source split |
