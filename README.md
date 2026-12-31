@@ -37,7 +37,7 @@ python -m data_generation.prepare --check
 python -m data_generation.prepare --download
 ```
 
-The main profile uses DeepSeek-V4-Pro and GLM-5. Set `DEEPSEEK_API_KEY` and `DASHSCOPE_API_KEY` in your environment. `configs/models.yaml` defines the main and transfer profiles. Preview the generation stages with `--dry-run`.
+The main profile uses DeepSeek-V4-Pro and GLM-5. Set `DEEPSEEK_API_KEY` and `DASHSCOPE_API_KEY` in your environment. `configs/models.yaml` defines the main and transfer profiles. The main `--dry-run` command only prints the generation steps. When running the self-consistency script in dry-run mode separately, use a separate output directory and report path to keep gold-answer placeholders out of the evaluation cache.
 
 ```bash
 python -m evaluation.generate_candidates --profile main --dry-run
@@ -57,12 +57,16 @@ python -m baselines.run_handcoded_heuristic_router --baselines-dir runs/candidat
 python -m evaluation.compare --cache-dir runs/candidates --router-output runs/router/routed.jsonl --output runs/router/comparison.json
 ```
 
+A subsequent review of the released code confirmed that the standalone Retrieval baseline uses `naive_rag`, while the router uses `prompted_rag` on the same material when both outputs are available. The two-call procedure described for Astute RAG in Table S13 matches the Reconcile action (`astute_rag`). The standalone Astute RAG implementation (`astute_rag_native`) defaults to four calls. Table S13 counts two calls for Reflection, while the released implementation reviews the supplied material in a single call. We apologize for the discrepancies in the reported call counts. These counts are used for cost estimation and do not enter the router’s decision rule or accuracy calculation.
+
 `code/data_generation/` includes the evidence and reasoning-chain generation pipelines. For example, use the downloaded MedQA split to generate and filter a new evidence batch.
 
 ```bash
 python -m data_generation.run_med_adv_pipeline --source-jsonl runs/sources/medqa.jsonl --out-dir runs/generated/evidence --per-type 12 --seed 42
 python -m data_generation.run_reflection_adv_pipeline --source-jsonl runs/sources/medqa.jsonl --out-dir runs/generated/reasoning --per-type 12 --seed 42
 ```
+
+Due to an implementation oversight, the `stage_a_entity_check` function in `med_adv_generator.py` does not receive the original question. Stage A checks passage length, truncation, and applicable year constraints without explicitly verifying the preservation of clinical entities against the original question. In Stage C, the judges assess the generated passage alongside the original question and answer options. We apologize for this oversight. Stage A is part of benchmark construction. Evaluation on the released benchmark uses the stored passages without rerunning this filtering stage.
 
 Use `runs/sources/medreason.jsonl` for the MedReason variants. The published benchmark retains the accepted artifacts used for evaluation. Hosted model calls generate a new candidate matrix for each replication. The paper's point estimates and paired intervals use its original locked generations.
 
